@@ -23,9 +23,9 @@ on your own machine and makes no network calls.
 
 The skills follow a founder's deals in six stages:
 
-- **Own:** split founder stock, tie out the cap table, list the SAFEs and notes before a priced round, check each
-  option or restricted stock grant against the valuation in effect when it was made, and set funding paths side by side
-  to each exit.
+- **Own:** split founder stock, tie out the cap table, list the SAFEs and notes before a priced round, read one SAFE
+  or note term by term, check each option or restricted stock grant against the valuation in effect when it was made,
+  and set funding paths side by side to each exit.
 - **Prepare:** size the round, check the deck's ask, and get skeptical reviews of the deck, messaging, claims, metrics,
   market size, competition and product decisions.
 - **Raise:** plan the raise from your own investor list, draft intro emails and updates to prospective investors,

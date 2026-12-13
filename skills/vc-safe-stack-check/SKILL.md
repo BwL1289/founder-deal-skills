@@ -33,6 +33,8 @@ which SAFE to sign next, never reproduces or edits SAFE text, and never reads a 
     vc-raise-plan skill (preview), with `equity_raise_pipeline`.
   - A term sheet for the priced round itself: the vc-term-sheet-review skill (preview).
   - One round on its own, with no stack to list: the equity-calculator skill (`equity_round`).
+  - One SAFE or note read term by term in plain words (pre-money or post-money, its cap, discount and MFN clause, a
+    side letter, a note's interest, maturity and qualified financing clause): the vc-safe-note-review skill (preview).
 
 ## Inputs
 

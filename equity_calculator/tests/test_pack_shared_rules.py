@@ -257,6 +257,7 @@ _FOUNDER_TEXT_SKILLS = (
     "vc-safe-stack-check",
     "vc-director-protection-check",
     "vc-board-after-round",
+    "vc-safe-note-review",
 )
 _PARTNER_MEETING_BAN = 'never a difference, sum or ratio of two figures the founder gave ("from $80k to $120k a month"'
 # The lean refute pass, with {noun} filled by what the skill's lenses raise: an objection, or a question.
@@ -329,6 +330,7 @@ _READ_THE_FILE_SKILLS = (
     "vc-prospective-investor-update",
     "vc-raise-plan",
     "vc-round-sizing",
+    "vc-safe-note-review",
     "vc-safe-stack-check",
     "vc-taste-check",
     "vc-term-sheet-compare",

@@ -52,7 +52,9 @@ current investors to vc-current-investor-update; a hiring plan against a term sh
 vc-option-pool-plan skill; whom to pitch, in what order, and whether the pipeline fills the round to the vc-raise-plan
 skill; a cap table to tie out to the vc-cap-table-check skill (preview); the SAFEs and notes listed one by one before a
 priced round (each form as stated, the MFN holders, side letters, the board's approval of each issuance) to the
-vc-safe-stack-check skill (preview), while one round converting them stays here (`round`); funding paths compared round
+vc-safe-stack-check skill (preview), while one round converting them stays here (`round`); one SAFE or note read term
+by term in plain words (pre-money or post-money, its cap, discount, MFN clause and side letter, a note's maturity and
+qualified financing clause) to the vc-safe-note-review skill (preview); funding paths compared round
 by round and at each exit to the vc-dilution-scenarios skill (preview); how co-founders split founder stock not yet
 issued (each founder's whole shares from their own split, the pool beside it, their vesting and a departure) to the
 vc-founder-split skill (preview), while one grant's vesting on its own stays here (`vesting`); an acquisition LOI read
