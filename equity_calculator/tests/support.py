@@ -759,12 +759,13 @@ FILING_PERIOD = re.compile(
 )
 
 # Advice or a norm in a page's own words, for the pack's legal and governance pages (vc-option-grant-hygiene,
-# vc-safe-stack-check, vc-director-protection-check, vc-board-after-round and the protective-provisions map, with their
-# evals): telling the founder what to do or that something is fine ("the company should buy Side A cover", "this
-# agreement is fine as it stands"), or setting what most companies do as a yardstick ("most Series A boards have five
-# seats"). Each is allowed only where a denial in its own clause governs it ("recommends no limit", "says nothing about
-# which should change"), in a question, or in the founder's quoted words: ``advice_or_norm`` returns each sentence that
-# breaks the rule. The older skills coach a founder's own material in their own voice, so this guard is not theirs.
+# vc-safe-stack-check, vc-safe-note-review, vc-director-protection-check, vc-board-after-round and the
+# protective-provisions map, with their evals): telling the founder what to do or that something is fine ("the company
+# should buy Side A cover", "this agreement is fine as it stands"), or setting what most companies do as a yardstick
+# ("most Series A boards have five seats"). Each is allowed only where a denial in its own clause governs it
+# ("recommends no limit", "says nothing about which should change"), in a question, or in the founder's quoted words:
+# ``advice_or_norm`` returns each sentence that breaks the rule. The older skills coach a founder's own material in
+# their own voice, so this guard is not theirs.
 ADVICE = re.compile(
     r"\b(?:should|ought to|had better|recommend(?:s|ed|ing)?(?!\s+(?:no|none|nothing|neither)\b)"
     r"|advis(?:e|es|ed|able)|prefer(?:s|ring|able)?|fine|good enough|acceptable|reasonable|sensible|wise)\b",

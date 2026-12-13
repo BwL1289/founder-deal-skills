@@ -6,6 +6,23 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- `vc-safe-note-review` (preview), with no new calculator tool: a founder reads one SAFE or convertible note of their
+  own, term by term, in plain words. The skill names the form as the founder states it (YC post-money with a cap,
+  discount only, MFN only, a pre-money SAFE, a note), explains pre-money against post-money, the valuation cap, the
+  discount, the MFN clause, a pro rata side letter, and a note's interest, maturity date, qualified financing clause and
+  conversion terms, and says what Y Combinator's Post-Money Safe User Guide (version 1.2) says happens on a sale or a
+  shutdown before a priced round. It quotes the guide and the SEC's Common Startup Securities page in short lines, word
+  for word as read on 2026-12-13, links the SEC's Form D page beside the question for counsel and states no filing or
+  notice period. It computes no figure: one instrument converting goes to the `equity-calculator` skill
+  (`equity_round`), a note weighed against a priced round or at its maturity to `vc-deal-math` step 7
+  (`equity_instrument_compare`), and two or more instruments to `vc-safe-stack-check`; a pre-money SAFE, an edited or
+  unknown form and a note whose cap the document calls post-money are not computed. It never reproduces or edits SAFE
+  text (the forms are CC BY-ND), never calls a term valid, enforceable, standard, typical or market, never rules on a
+  note's default, a qualified financing, an MFN's reach, a filing, tax or the books, and ends with questions for
+  counsel and the accountant. Five evals, a framing trap among them, and a test file of its own. `vc-safe-stack-check`
+  and the calculator skill's routing hand one instrument read term by term to it. The README, the site, AGENTS.md and
+  both plugin descriptions list it. Counts move to 31 skills and 21 calculator tools; no version changes here.
+
 - The README's top link row gains "Ask a question", a direct link to the repository's GitHub Discussions, and its
   "Getting help" section names Discussions as the place to ask or talk about the pack. Security problems now go through
   GitHub's private vulnerability reporting, in the README and SECURITY.md, in place of a public issue asking for a

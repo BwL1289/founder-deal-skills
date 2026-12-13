@@ -1,6 +1,6 @@
 # Founder Deal Skills
 
-Founder Deal Skills is a Claude Code plugin and MCP server that pairs thirty skills for founders with a local equity
+Founder Deal Skills is a Claude Code plugin and MCP server that pairs thirty-one skills for founders with a local equity
 calculator worked in exact fractions, so each cap-table, dilution and deal-term figure a skill takes from the
 calculator comes with a command you can run yourself to print it again.
 
@@ -9,7 +9,7 @@ calculator comes with a command you can run yourself to print it again.
 <p align="center">
   <a href="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
-  <a href="#skills"><img alt="Skills: 30" src="https://img.shields.io/badge/skills-30-C9470D"></a>
+  <a href="#skills"><img alt="Skills: 31" src="https://img.shields.io/badge/skills-31-C9470D"></a>
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
@@ -23,7 +23,7 @@ calculator comes with a command you can run yourself to print it again.
 <h3 align="center">Own. Prepare. Raise. Negotiate. Govern. Sell.</h3>
 
 <p align="center">
-  Thirty skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side of the table.
+  Thirty-one skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side of the table.
 </p>
 
 <p align="center">
@@ -124,8 +124,8 @@ words, as under [What you can ask](#what-you-can-ask).
 Six stages, in the order a founder lives them. Each stage links to its skills; most are in preview, and the
 [Skills](#skills) tables mark which.
 
-- **[1. Own](#1-own).** Split founder stock, tie out the cap table, put your SAFEs in order, check every grant and see
-  what each funding path leaves you.
+- **[1. Own](#1-own).** Split founder stock, tie out the cap table, put your SAFEs in order and read each one term
+  by term, check every grant and see what each funding path leaves you.
 - **[2. Prepare](#2-prepare).** Size the round, then get the story and the numbers right before an investor reads them.
 - **[3. Raise](#3-raise).** Plan from your own list, draft the intros, rehearse, and learn from each pass. It drafts;
   you send.
@@ -493,6 +493,7 @@ Grouped by stage, as under [What it covers](#what-it-covers). Each links to its 
 | [`vc-founder-split`](skills/vc-founder-split/SKILL.md)               | For founders: splits your founder stock from your own percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option pool counted, vesting at a month on each founder's own terms and what returns to the company if one of you leaves, beside the equal split as arithmetic, every figure on the calculator; weighs a co-founder's stake with Paul Graham's equity equation on your own estimate. Never picks a split: 83(b) timing and IP assignment go to your lawyer or accountant as questions.                                                                         | 🧪 Preview |
 | [`vc-cap-table-check`](skills/vc-cap-table-check/SKILL.md)           | For founders: ties out your cap table before an investor's lawyers do: every class added up to the fully diluted shares, each class's and holder's percent beside the shares behind it, issued against authorised shares, the SAFEs and notes not yet converted and the share held by people who have left, every figure on the calculator; previews your SAFEs converting at your next round. Never rules on legal validity: it lists the questions for your lawyer.                                                                                                                                                                                         | 🧪 Preview |
 | [`vc-safe-stack-check`](skills/vc-safe-stack-check/SKILL.md)         | For founders: lists your SAFEs and notes before a priced round, from your own list: each one's form as you state it, the uncapped and MFN instruments with those issued after each MFN holder set beside it, the side letters to find and whether the board's approval of each issuance is on file, every judgment a question for your lawyer; what the stack converts into comes from the calculator. Never picks a SAFE, never reproduces or edits SAFE text, and reads no edited SAFE.                                                                                                                                                                     | 🧪 Preview |
+| [`vc-safe-note-review`](skills/vc-safe-note-review/SKILL.md)         | For founders: reads one SAFE or convertible note of your own, term by term, in plain words: its form as you state it, pre-money against post-money, what the valuation cap, discount, MFN clause and a pro rata side letter do, a note's interest, maturity and qualified financing clause, and a sale or shutdown before a priced round, each beside Y Combinator's user guide or the SEC's words, ending with questions for your lawyer and your accountant. Computes no figure itself: conversion goes to the calculator. Never reproduces or edits SAFE text, and never calls a term valid, enforceable or market.                                        | 🧪 Preview |
 | [`vc-option-grant-hygiene`](skills/vc-option-grant-hygiene/SKILL.md) | For founders, early employees and anyone holding a grant: sets each stock option or restricted stock grant beside the valuation in effect at its grant date on the calculator, with the valuation's age, the priced rounds since and the price against the value per share, and flags what the regulation's words make a question. Explains each flag with its source, adds an 83(b) section for restricted stock and early exercise, and ends with questions for counsel, the valuation provider and the accountant. Never estimates a fair market value, never says a grant is compliant, a round is a material event or whether to file an 83(b) election. | 🧪 Preview |
 | [`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)     | For founders: up to four funding paths side by side from your own cap table: the cash each raises, your ownership after every priced round and your take-home at each exit through the preference waterfall, including a sale the preferences take whole. Asked how your figures compare, it shows Carta's public medians and the BLS's survival shares beside the result, each labelled as not your figures with its source and date, never as a target. A SAFE no round converts is not computed. Never picks a path.                                                                                                                                       | 🧪 Preview |
 
@@ -583,8 +584,8 @@ The `equity-calculator` skill covers twenty-one scenarios:
 `vc-prospective-investor-update`, `vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`, `vc-pass-debrief`,
 `vc-option-pool-plan`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`,
 `vc-term-sheet-negotiation`, `vc-founder-split`, `vc-acquisition-loi-review`, `vc-option-grant-hygiene`,
-`vc-safe-stack-check`, `vc-director-protection-check` and `vc-board-after-round` are in preview until they have been
-checked on real decks and meetings. The calculator's
+`vc-safe-stack-check`, `vc-safe-note-review`, `vc-director-protection-check` and `vc-board-after-round` are in preview
+until they have been checked on real decks and meetings. The calculator's
 arithmetic is tested; the reviews' wording may change. The `vc-positioning` and `vc-claims-check` evals, all but the
 newer Company BK one, were run in live Claude Code sessions on 2026-11-22, and each of those files holds an excerpt of
 its recorded answer with a verdict against its pass sentence: two passed and five passed in part. Pass means every
@@ -645,6 +646,8 @@ Once the plugin is installed, ask in plain words.
 **Own**
 
 > Check our cap table before the lead's lawyers do: here is the export from our cap table tool and our SAFE list.
+
+> Here is the SAFE an angel sent us. Is it pre-money or post-money, and what do its cap, discount and MFN clause do?
 
 > Compare our funding paths: a seed now then a Series A next year, or one bigger round now. Here is our cap table,
 > each round's terms, and what we might sell for.
@@ -873,6 +876,8 @@ The formulas, their sources, every flag and a worked example per scenario are in
       the valuation in effect at its grant date on the calculator, with questions for counsel, never a ruling (preview)
 - [ ] `vc-safe-stack-check`: founders list their SAFEs and notes before a priced round from their own list, every
       judgment a question for their lawyer and what the stack converts into on the calculator (preview)
+- [ ] `vc-safe-note-review`: founders read one SAFE or convertible note of their own term by term in plain words,
+      every judgment a question for their lawyer or accountant and every figure from the calculator (preview)
 - [ ] `vc-director-protection-check`: founders set the company's four layers of director protection side by side
       before a new director joins the board, every judgment a question for counsel or the insurance broker (preview)
 - [ ] `vc-board-after-round`: founders read their board after a round, each seat's threshold set against the holdings
