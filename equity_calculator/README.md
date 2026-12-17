@@ -2,6 +2,8 @@
 
 <!-- mcp-name: io.github.BwL1289/equity-calculator -->
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bwl1289-founder-deal-skills-e5236ebf/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bwl1289-founder-deal-skills-e5236ebf)
+
 <p>
   <a href="https://github.com/BwL1289/founder-deal-skills/blob/main/equity_calculator/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
