@@ -6,6 +6,14 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.8.4. The five versions move to 0.8.4 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
+  an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.4`. The release ships one
+  change, described under Changed: the calculator's MCP server names its own version in the handshake, where it named
+  the MCP SDK's. The tools and their answers do not change, so its results and its 21 tools are as in 0.8.3, and the
+  pack still has 31 skills. The playground's copy of the calculator is rebuilt for the new `__version__`. Because an
+  installed copy starts `equity_calculator==0.8.4` from PyPI, this release needs its PyPI upload before it is merged.
+
 - Plugin version 0.8.3. The five versions move to 0.8.3 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.3`. The calculator's code does
@@ -939,7 +947,7 @@ All notable changes to this repository. Dates are UTC.
 - The calculator's MCP server names its own version in the handshake. A client starting `equity_calculator mcp` or
   `equity_calculator_mcp` read `serverInfo` as `{"name": "equity_calculator", "version": "1.30.0"}`, the MCP SDK's
   version, because the SDK's FastMCP takes no version and its server then reports the SDK's own. The server now reports
-  the installed `equity_calculator` package's version (0.8.3 in this release), the one `equity_calculator --version`
+  the installed `equity_calculator` package's version (0.8.4 in this release), the one `equity_calculator --version`
   prints; a test checks it in process and over stdio. The tools and their answers do not change.
 
 - `vc-dilution-scenarios`'s benchmarks file holds ten rows of public figures, each labelled "Public medians, not your
