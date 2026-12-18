@@ -551,6 +551,16 @@ async def test_the_instructions_ask_for_a_check_it_yourself_part_that_adds_no_fi
     assert "never say a flag's meaning could not be read" in instructions
 
 
+async def test_the_server_reports_the_packages_version_not_the_sdks() -> None:
+    """``serverInfo`` names this package's version: FastMCP has no version argument, and left alone the SDK reports
+    its own (``mcp`` 1.30.0) to every client."""
+    async with memory.create_connected_server_and_client_session(mcp_server.build_server()._mcp_server) as session:
+        server_info = (await session.initialize()).serverInfo
+
+    assert server_info.name == "equity_calculator"
+    assert server_info.version == __version__
+
+
 def test_the_instructions_fit_a_clients_cap_and_ask_for_check_it_yourself_within_the_older_cut() -> None:
     """Claude Code shows a server's instructions up to 4,096 characters by default, and older releases cut them at
     2,048: the whole text fits the first, and the Check it yourself rule ends inside the second."""
@@ -976,11 +986,12 @@ async def test_one_round_trip_over_stdio_with_the_real_server(command: list[str]
 
     with anyio.fail_after(_STDIO_TIMEOUT_S):
         async with stdio.stdio_client(params) as (read, write), mcp.ClientSession(read, write) as session:
-            await session.initialize()
+            server_info = (await session.initialize()).serverInfo
             names = sorted(tool.name for tool in (await session.list_tools()).tools)
             answer = await session.call_tool("equity_investor", {"inputs": _SAMPLES["investor"]})
             written = await session.call_tool(_WORKBOOK_TOOL, {"inputs": _TAGGED_INVESTOR, "file_name": "a.xlsx"})
 
+    assert (server_info.name, server_info.version) == ("equity_calculator", __version__)
     assert names == sorted([*(f"equity_{scenario}" for scenario in _INPUT_MODELS), _WORKBOOK_TOOL])
     assert answer.isError is False
     assert _text(answer) == _expected("investor", _SAMPLES["investor"])

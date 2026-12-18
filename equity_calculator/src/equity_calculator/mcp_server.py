@@ -66,6 +66,7 @@ except ModuleNotFoundError as error:  # a dependency, so missing only from an en
         raise
     raise SystemExit("The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.30.0'") from None
 
+from equity_calculator import __version__
 from equity_calculator.cli_arguments import server_arguments
 from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import flag_meanings, sheet_for
@@ -1372,6 +1373,9 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message=_LIFESPAN_WARNING, category=_settings_warning())
         server = FastMCP(_SERVER_NAME, instructions=_INSTRUCTIONS, log_level="WARNING")
+    # FastMCP (mcp 1.30.0) takes no version, and its low-level server then reports the SDK's own version as
+    # ``serverInfo.version``: set the low-level server's ``version``, which the handshake reads, to this package's.
+    server._mcp_server.version = __version__
     _add_scenario_tools(server)
 
     if output_dir is not None:
