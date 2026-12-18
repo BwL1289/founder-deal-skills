@@ -46,11 +46,12 @@ jobs:
       - name: The tag is a release tag
         # A manual run's tag is typed by hand; only v<major>.<minor>.<patch> goes further.
         run: |
-          echo "tag $TAG"
+          # The raw value is printed only after the check, so a hand-typed tag cannot inject a workflow command.
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::The tag must look like v1.2.3, not '$TAG'."
+            echo "::error::The tag must look like v1.2.3."
             exit 1
           fi
+          echo "tag $TAG"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # refs/tags/ so that a branch of the same name cannot stand in for the tag.
