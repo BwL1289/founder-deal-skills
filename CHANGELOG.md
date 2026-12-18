@@ -6,6 +6,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A workflow, `.github/workflows/publish-mcp-registry.yml`, that publishes `server.json` to the official MCP Registry
+  when a GitHub release is published, where CONTRIBUTING.md had the owner run `mcp-publisher` by hand. It checks out the
+  release's tag, stops unless `server.json`'s two versions are the tag's, waits up to 15 minutes for PyPI to serve the
+  version, logs in with GitHub's identity token (no token is stored), publishes, and fails unless the registry then
+  lists the version. It downloads `mcp-publisher` 1.8.37, checked against a pinned SHA-256. A manual run publishes an
+  earlier release's `server.json`: `gh workflow run publish-mcp-registry.yml -f tag=v<version>`.
+
 - Plugin version 0.8.4. The five versions move to 0.8.4 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.4`. The release ships one
