@@ -6,6 +6,23 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.8.3. The five versions move to 0.8.3 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
+  an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.3`. The calculator's code does
+  not change, so its results and its 21 tools are as in 0.8.2; the package's README, the page PyPI shows, gains the
+  TensorBlock MCP Index badge (below). The release ships what came after 0.8.2, each described below: a new skill,
+  `vc-safe-note-review`, which takes the pack to 31 skills; `vc-dilution-scenarios`'s Carta and BLS benchmark rows and
+  `vc-founder-split`'s 83(b) filing window quoted from its sources (under Changed); the README's title, opening sentence
+  and new sections with `CODE_OF_CONDUCT.md`, its "Ask a question" link to GitHub Discussions and security reports
+  through GitHub's private vulnerability reporting; the plugin folder README's "Usage" section; and the ClaudePluginHub,
+  AI Agents Listing, MCPRush and TensorBlock listings. Because an installed copy starts `equity_calculator==0.8.3` from
+  PyPI, this release needs its PyPI upload before it is merged.
+
+- The README's badge row shows the pack's AI Agents Listing badge. The package's README, the page PyPI shows, shows the
+  calculator's TensorBlock MCP Index badge, added by TensorBlock's pull request (#83). The test that the package's
+  README names the repository only in GitHub addresses now lets through the badge's two TensorBlock addresses, which
+  name the listing by the id the index gave it, an id a rename of the repository does not change.
+
 - `vc-safe-note-review` (preview), with no new calculator tool: a founder reads one SAFE or convertible note of their
   own, term by term, in plain words. The skill names the form as the founder states it (YC post-money with a cap,
   discount only, MFN only, a pre-money SAFE, a note), explains pre-money against post-money, the valuation cap, the
@@ -35,16 +52,6 @@ All notable changes to this repository. Dates are UTC.
 - The README and the site show the plugin's ClaudePluginHub listing badge beside the other listings, the README's
   "What each claims" line says what it claims, and the site's image check names it.
 
-- Plugin version 0.8.2. The five versions move to 0.8.2 together (the plugin's, the marketplace's, the
-  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
-  an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.2`. The calculator's results do
-  not change, and no skill does or says anything new. The release clears the false alarms a static scan of the plugin
-  folder raised (under Changed): SkillSpector 2.12.0, NVIDIA's skill scanner, run with its static rules only
-  (`--no-llm`, the way one plugin directory checks a listing), scored the folder 100 of 100 from 324 findings, every
-  one of them ordinary wording or table padding; the folder now scores 13, from the four quotes of a founder's
-  question below.
-  Still 30 skills and 21 calculator tools. Because an installed copy starts `equity_calculator==0.8.2` from PyPI, this
-  release needs its PyPI upload before it is merged.
 - The README starts with a plain-text title and one sentence that says what the pack is (a Claude Code plugin and MCP
   server pairing the skills with a local calculator worked in exact fractions, each figure a skill takes from it with a
   command that prints it again), then the banner and the badges, and gains five sections: "Who it is for" (and what it
@@ -68,6 +75,17 @@ All notable changes to this repository. Dates are UTC.
   MCPRush) claims, M8ven's in its badge's own words with a link to M8ven's page on how it verifies, and the site's image
   check names the card beside the M8ven and Serverdex badges. Tests pin the title and the sentence, its skill count tied
   to the lede's, and the quick start's command and lines against the trap's.
+
+- Plugin version 0.8.2. The five versions move to 0.8.2 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
+  an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.2`. The calculator's results do
+  not change, and no skill does or says anything new. The release clears the false alarms a static scan of the plugin
+  folder raised (under Changed): SkillSpector 2.12.0, NVIDIA's skill scanner, run with its static rules only
+  (`--no-llm`, the way one plugin directory checks a listing), scored the folder 100 of 100 from 324 findings, every
+  one of them ordinary wording or table padding; the folder now scores 13, from the four quotes of a founder's
+  question below.
+  Still 30 skills and 21 calculator tools. Because an installed copy starts `equity_calculator==0.8.2` from PyPI, this
+  release needs its PyPI upload before it is merged.
 - Plugin version 0.8.1. The five versions move to 0.8.1 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.1`. The calculator's results do

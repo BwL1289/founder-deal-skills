@@ -287,6 +287,13 @@ def test_every_link_in_the_package_readme_works_on_pypi() -> None:
 def test_the_package_readme_names_the_repository_only_in_github_addresses() -> None:
     """A published page cannot be changed, and GitHub redirects a renamed repository's addresses, not install lines."""
     text = _PACKAGE_README.read_text(encoding="utf-8")
+    # TensorBlock's MCP Index badge names the listing by the id the index gave it, which a rename does not change.
+    text = re.sub(
+        r"(?<=\()https://(?:mcp-index\.tensorblock\.co/v1|www\.tensorblock\.co/mcp)/servers/"
+        r"github-bwl1289-founder-deal-skills-e5236ebf(?:/badge\.svg)?(?=\))",
+        "",
+        text,
+    )
 
     assert "founder-deal-skills" not in re.sub(
         r"(?<=[(\"])https://github\.com/BwL1289/founder-deal-skills(?=[/#)\"])", "", text
