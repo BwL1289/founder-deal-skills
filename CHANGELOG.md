@@ -936,6 +936,12 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The calculator's MCP server names its own version in the handshake. A client starting `equity_calculator mcp` or
+  `equity_calculator_mcp` read `serverInfo` as `{"name": "equity_calculator", "version": "1.30.0"}`, the MCP SDK's
+  version, because the SDK's FastMCP takes no version and its server then reports the SDK's own. The server now reports
+  the installed `equity_calculator` package's version (0.8.3 in this release), the one `equity_calculator --version`
+  prints; a test checks it in process and over stdio. The tools and their answers do not change.
+
 - `vc-dilution-scenarios`'s benchmarks file holds ten rows of public figures, each labelled "Public medians, not your
   figures" with its source, its link, its date and the day it was confirmed (2026-12-11): Carta's
   founding team ownership at the seed and at the Series A, B and C, by industry and for AI and non-AI teams, the
