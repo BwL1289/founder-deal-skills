@@ -183,10 +183,17 @@ first, every new install would name a version PyPI does not have, and its server
 4. Re-run the failed check, **The plugin's server is on PyPI**, from the pull request's checks. It must pass now.
 5. Mark the pull request ready (`gh pr ready <number>`), then merge it with a merge commit, so the tagged commit is part
    of `main`.
-6. Update the [MCP Registry](https://registry.modelcontextprotocol.io) entry, in a checkout of the tag:
-   `mcp-publisher login github`, then `mcp-publisher publish`. It reads `server.json`, and the registry checks that the
+6. Check the [MCP Registry](https://registry.modelcontextprotocol.io) entry. Nothing is run by hand: the release of
+   step 2 also started the [registry workflow](.github/workflows/publish-mcp-registry.yml), which checks out the tag,
+   stops unless both `version` fields in `server.json` are the tag without its `v`, waits up to 15 minutes for PyPI to
+   serve that version, logs in with GitHub's identity token (`mcp-publisher login github-oidc`, so no token is stored),
+   publishes `server.json` and fails unless the registry then lists the version. The registry checks that the
    package's page on PyPI carries the `mcp-name` line from the top of
    [`equity_calculator/README.md`](equity_calculator/README.md), in the same letter case as `name` in `server.json`.
+   Its run must have passed. If it failed, after a fix that leaves the release as it is (PyPI was slow, the registry was
+   down), run it again for the tag: `gh workflow run publish-mcp-registry.yml -f tag=v<version>`. The same command
+   publishes a release made before the workflow existed. Re-running a version the registry already holds, unchanged,
+   passes; a changed `server.json` under the same version is refused and needs a new number.
 
 Between releases `main` keeps the last release's versions, and the plugin its last published server. A skill that needs
 a calculator change therefore goes out in the same release as the change, never before it.
